@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte de Análisis de Vuelo de Dron</title>
+    <style>
+        body { font-family: sans-serif; margin: 2em; }
+        h1, h2, h3 { color: #333; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 2em; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .alert { padding: 1em; margin-bottom: 1em; border-radius: 5px; }
+        .alert-CRITICO { background-color: #f8d7da; color: #721c24; }
+        .alert-ALTO { background-color: #f8d7da; color: #721c24; }
+        .alert-MEDIO { background-color: #fff3cd; color: #856404; }
+        .alert-OK { background-color: #d4edda; color: #155724; }
+        .map-container { text-align: center; margin-bottom: 2em; }
+        .map-container img { max-width: 90%; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h1>Reporte de Análisis de Vuelo de Dron</h1>
+    <p><strong>Fecha del Reporte:</strong> 2025-09-19 18:29:49</p>
+
+    <h2>Resumen Ejecutivo</h2>
+
+        <div class="alert alert-MEDIO"><strong>Calificación General: MEDIO</strong></div>
+
+    <ul>
+        <li><strong>Área Efectiva Aplicada:</strong> 3806.29 ha</li>
+        <li><strong>Producto Total Aplicado:</strong> 40317.98 L</li>
+        <li><strong>Tiempo Total de Vuelo:</strong> 0.08 min</li>
+        <li><strong>Tiempo Efectivo de Aplicación:</strong> 0.07 min</li>
+    </ul>
+
+    <h2>Indicadores Clave de Desempeño (KPIs)</h2>
+    <table>
+        <tr>
+            <th>Indicador</th>
+            <th>Valor</th>
+            <th>Descripción</th>
+        </tr>
+        <tr>
+            <td>Eficiencia Operacional (IEO)</td>
+            <td>80.0 %</td>
+            <td>Porcentaje del tiempo total que se estuvo aplicando producto.</td>
+        </tr>
+        <tr>
+            <td>Condiciones Óptimas (ICO)</td>
+            <td>100.0 %</td>
+            <td>Porcentaje del tiempo de aplicación bajo condiciones climáticas óptimas.</td>
+        </tr>
+        <tr>
+            <td>Uniformidad de Aplicación (IUA)</td>
+            <td>97.15 %</td>
+            <td>Índice de la consistencia en la tasa de aplicación (100% es perfectamente uniforme).</td>
+        </tr>
+        <tr>
+            <td>Coeficiente de Variación (CV)</td>
+            <td>2.85 %</td>
+            <td>Medida de la variabilidad de la aplicación (menor es mejor).</td>
+        </tr>
+    </table>
+
+    <h2>Alertas y Observaciones de Calidad</h2>
+
+
+            <div class="alert alert-OK">
+                <strong>OK - Uniformidad de Aplicación</strong>
+                <p>La uniformidad de la aplicación (CV=2.9%) está dentro del objetivo.</p>
+            </div>
+
+
+
+            <div class="alert alert-MEDIO">
+                <strong>MEDIO - Gaps en Aplicación</strong>
+                <p>Se detectaron 1 celdas sin aplicación junto a zonas aplicadas, sugiriendo posibles 'gaps'.</p>
+            </div>
+
+
+
+            <div class="alert alert-OK">
+                <strong>OK - Condiciones Climáticas</strong>
+                <p>El 100.0% del vuelo transcurrió en condiciones óptimas.</p>
+            </div>
+
+
+
+
+
+    <h2>Mapas Temáticos</h2>
+
+    <div class="map-container">
+        <h3>Map Application Rate</h3>
+        <img src="/app/maps/map_application_rate.png" alt="Mapa de /app/maps/map_application_rate.png">
+    </div>
+
+    <div class="map-container">
+        <h3>Map Delta T</h3>
+        <img src="/app/maps/map_delta_t.png" alt="Mapa de /app/maps/map_delta_t.png">
+    </div>
+
+    <div class="map-container">
+        <h3>Map Flight Height</h3>
+        <img src="/app/maps/map_flight_height.png" alt="Mapa de /app/maps/map_flight_height.png">
+    </div>
+
+    <div class="map-container">
+        <h3>Map Trayectorias</h3>
+        <img src="/app/maps/map_trayectorias.png" alt="Mapa de /app/maps/map_trayectorias.png">
+    </div>
+
+
+</body>
+</html>

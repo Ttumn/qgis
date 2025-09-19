@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte de Análisis de Vuelo de Dron</title>
+    <style>
+        body { font-family: sans-serif; margin: 2em; }
+        h1, h2, h3 { color: #333; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 2em; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .alert { padding: 1em; margin-bottom: 1em; border-radius: 5px; }
+        .alert-CRITICO { background-color: #f8d7da; color: #721c24; }
+        .alert-ALTO { background-color: #f8d7da; color: #721c24; }
+        .alert-MEDIO { background-color: #fff3cd; color: #856404; }
+        .alert-OK { background-color: #d4edda; color: #155724; }
+        .map-container { text-align: center; margin-bottom: 2em; }
+        .map-container img { max-width: 90%; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h1>Reporte de Análisis de Vuelo de Dron</h1>
+    <p><strong>Fecha del Reporte:</strong> {{ timestamp }}</p>
+
+    <h2>Resumen Ejecutivo</h2>
+    {% for alert in alerts if alert.title == 'Calificación General' %}
+        <div class="alert alert-{{ alert.level }}"><strong>Calificación General: {{ alert.level }}</strong></div>
+    {% endfor %}
+    <ul>
+        <li><strong>Área Efectiva Aplicada:</strong> {{ stats.global_stats.area_efectiva_ha | round(2) }} ha</li>
+        <li><strong>Producto Total Aplicado:</strong> {{ stats.global_stats.producto_total_L | round(2) }} L</li>
+        <li><strong>Tiempo Total de Vuelo:</strong> {{ stats.global_stats.tiempo_total_min | round(2) }} min</li>
+        <li><strong>Tiempo Efectivo de Aplicación:</strong> {{ stats.global_stats.tiempo_aplicando_min | round(2) }} min</li>
+    </ul>
+
+    <h2>Indicadores Clave de Desempeño (KPIs)</h2>
+    <table>
+        <tr>
+            <th>Indicador</th>
+            <th>Valor</th>
+            <th>Descripción</th>
+        </tr>
+        <tr>
+            <td>Eficiencia Operacional (IEO)</td>
+            <td>{{ stats.kpis['IEO_eficiencia_operacional_%'] | round(2) }} %</td>
+            <td>Porcentaje del tiempo total que se estuvo aplicando producto.</td>
+        </tr>
+        <tr>
+            <td>Condiciones Óptimas (ICO)</td>
+            <td>{{ stats.kpis['ICO_condiciones_optimas_%'] | round(2) }} %</td>
+            <td>Porcentaje del tiempo de aplicación bajo condiciones climáticas óptimas.</td>
+        </tr>
+        <tr>
+            <td>Uniformidad de Aplicación (IUA)</td>
+            <td>{{ stats.kpis['IUA_uniformidad_aplicacion_%'] | round(2) }} %</td>
+            <td>Índice de la consistencia en la tasa de aplicación (100% es perfectamente uniforme).</td>
+        </tr>
+        <tr>
+            <td>Coeficiente de Variación (CV)</td>
+            <td>{{ stats.kpis['CV_tasa_aplicacion_%'] | round(2) }} %</td>
+            <td>Medida de la variabilidad de la aplicación (menor es mejor).</td>
+        </tr>
+    </table>
+
+    <h2>Alertas y Observaciones de Calidad</h2>
+    {% for alert in alerts %}
+        {% if alert.title != 'Calificación General' %}
+            <div class="alert alert-{{ alert.level }}">
+                <strong>{{ alert.level }} - {{ alert.title }}</strong>
+                <p>{{ alert.message }}</p>
+            </div>
+        {% endif %}
+    {% endfor %}
+
+    <h2>Mapas Temáticos</h2>
+    {% for map_file in maps %}
+    <div class="map-container">
+        <h3>{{ map_file.split('/')[-1].replace('_', ' ').replace('.png', '').title() }}</h3>
+        <img src="{{ map_file }}" alt="Mapa de {{ map_file }}">
+    </div>
+    {% endfor %}
+
+</body>
+</html>
